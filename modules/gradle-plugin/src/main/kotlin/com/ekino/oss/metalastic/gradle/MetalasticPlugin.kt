@@ -39,7 +39,7 @@ class MetalasticPlugin : Plugin<Project> {
         configureKspArgs(project, extension)
       } else {
         project.logger.warn(
-          "Metalastic: KSP plugin not found. Please add it to your plugins block: id(\"com.google.devtools.ksp\") version \"<version>\"",
+          """Metalastic: KSP plugin not found. Please add it to your plugins block: id("com.google.devtools.ksp") version "<version>"""",
         )
       }
     }

@@ -120,7 +120,7 @@ class BoolQueryDsl(private val builder: BoolQuery.Builder) {
    * @see QueryVariantDsl for available query types
    */
   fun mustDsl(block: QueryVariantDsl.() -> Unit) {
-    QueryVariantDsl({ query -> builder.must(Query(query)) }).apply(block)
+    QueryVariantDsl { query -> builder.must(Query(query)) }.apply(block)
   }
 
   /**
@@ -147,7 +147,7 @@ class BoolQueryDsl(private val builder: BoolQuery.Builder) {
    * @see QueryVariantDsl for available query types
    */
   fun mustNotDsl(block: QueryVariantDsl.() -> Unit) {
-    QueryVariantDsl({ query -> builder.mustNot(Query(query)) }).apply(block)
+    QueryVariantDsl { query -> builder.mustNot(Query(query)) }.apply(block)
   }
 
   /**
@@ -174,7 +174,7 @@ class BoolQueryDsl(private val builder: BoolQuery.Builder) {
    * @see QueryVariantDsl for available query types
    */
   fun shouldDsl(block: QueryVariantDsl.() -> Unit) {
-    QueryVariantDsl({ query -> builder.should(Query(query)) }).apply(block)
+    QueryVariantDsl { query -> builder.should(Query(query)) }.apply(block)
   }
 
   /**
@@ -201,7 +201,7 @@ class BoolQueryDsl(private val builder: BoolQuery.Builder) {
    * @see QueryVariantDsl for available query types
    */
   fun filterDsl(block: QueryVariantDsl.() -> Unit) {
-    QueryVariantDsl({ query -> builder.filter(Query(query)) }).apply(block)
+    QueryVariantDsl { query -> builder.filter(Query(query)) }.apply(block)
   }
 
   /**

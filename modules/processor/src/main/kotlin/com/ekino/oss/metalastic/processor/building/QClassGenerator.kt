@@ -24,6 +24,7 @@ import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
+import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
@@ -60,13 +61,18 @@ class QClassGenerator(
     val typeParameterTAny = TypeVariableName("T : Any?")
     val typeParameterT = TypeVariableName("T")
     val kType = ClassName("kotlin.reflect", "KType")
+
+    /**
+     * Referenced via `%M` so that KotlinPoet only emits `import kotlin.reflect.typeOf` in files
+     * that actually use it: an unused import breaks static analysis in consumer projects.
+     */
+    val typeOfMember = MemberName("kotlin.reflect", "typeOf")
   }
 
   /** Entry point to build TypeSpec for the root model and its inner classes */
   fun buildFieldSpec(): FileSpec =
     FileSpec.builder(rootModel.packageName, rootModel.qClassName)
       .addType(buildTypeSpec(rootModel))
-      .addImport("kotlin.reflect", "typeOf")
       .build()
 
   private fun buildTypeSpec(model: MetalasticGraph.MetaClassModel): TypeSpec {
@@ -251,10 +257,11 @@ class QClassGenerator(
     typeName: TypeName,
   ) = apply {
     initializer(
-      "%T(this, %S, %L, typeOf<%T>())",
+      "%T(this, %S, %L, %M<%T>())",
       typeName,
       field.elasticsearchFieldName,
       field.nested,
+      typeOfMember,
       field.type.toSafeTypeName(typeParameterResolver),
     )
   }
@@ -280,10 +287,11 @@ class QClassGenerator(
     return PropertySpec.builder(field.name, objectFieldType)
       .apply {
         initializer(
-          "%T(this, %S, %L, typeOf<%T>())",
+          "%T(this, %S, %L, %M<%T>())",
           objectFieldType,
           field.elasticsearchFieldName,
           field.nested,
+          typeOfMember,
           sourceTypeName,
         )
       }
@@ -311,10 +319,11 @@ class QClassGenerator(
     return PropertySpec.builder(field.name, objectFieldType)
       .apply {
         initializer(
-          "%T(this, %S, %L, typeOf<%T>())",
+          "%T(this, %S, %L, %M<%T>())",
           objectFieldType,
           field.elasticsearchFieldName,
           field.nested,
+          typeOfMember,
           sourceTypeName,
         )
       }
@@ -361,12 +370,14 @@ class QClassGenerator(
         .primaryConstructor(buildMultiFieldConstructor())
         .addSuperclassConstructorParameter(CoreConstants.MultiFieldClass.PARENT_PROPERTY.name)
         .addSuperclassConstructorParameter(
-          "%T(${CoreConstants.MultiFieldClass.PARENT_PROPERTY.name}, ${CoreConstants.MultiFieldClass.MAIN_FIELD_PROPERTY}, typeOf<%T>())",
+          "%T(${CoreConstants.MultiFieldClass.PARENT_PROPERTY.name}, ${CoreConstants.MultiFieldClass.MAIN_FIELD_PROPERTY}, %M<%T>())",
           fieldTypeClass.className,
+          typeOfMember,
           field.type.toSafeTypeName(typeParameterResolver),
         )
         .addSuperclassConstructorParameter(
-          "typeOf<%T>()",
+          "%M<%T>()",
+          typeOfMember,
           field.type.toSafeTypeName(typeParameterResolver),
         )
         .addKdoc(generateMultiFieldClassKDoc(field))
@@ -484,7 +495,7 @@ class QClassGenerator(
     val property =
       PropertySpec.builder(document.companionPropertyName, parameterizedTypeName)
         .addModifiers(KModifier.PUBLIC)
-        .initializer("%T(fieldType = typeOf<%T>())", qClassName, sourceTypeName)
+        .initializer("%T(fieldType = %M<%T>())", qClassName, typeOfMember, sourceTypeName)
         .addKdoc(generateCompanionPropertyKdoc(document))
         .withOptionalJavaCompatibility()
         .build()
