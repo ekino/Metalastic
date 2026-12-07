@@ -139,7 +139,7 @@ class GraphBuilder(val resolver: Resolver, val options: ProcessorOptions) {
                 },
               sourceClassDeclaration = qClass,
               qClassName = "$classPrefix${qClass.simpleName.asString()}",
-              fields = listOf(),
+              fields = emptyList(),
             )
           }
 
@@ -159,7 +159,7 @@ class GraphBuilder(val resolver: Resolver, val options: ProcessorOptions) {
                 },
               sourceClassDeclaration = qClass,
               qClassName = qClassName,
-              fields = listOf(),
+              fields = emptyList(),
             )
           }
         }
