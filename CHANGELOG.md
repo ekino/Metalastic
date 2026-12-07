@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.13] - 2026-12-07
+
+### Changed
+
+- **Dependencies:** Kotlin 2.4.21 → 2.5.0 (#169)
+- **Dependencies:** KSP 2.3.14 → 2.3.15 (#169)
+- **Dependencies:** Spotless 8.11.0 → 8.12.0 (#167)
+- **Dependencies:** detekt 2.0.0-alpha.6 → 2.0.0-alpha.7 (#171)
+- **Dependencies:** Gradle Wrapper 9.9.2 → 9.9.3 (#172)
+- **Dependencies:** MockK 1.14.12 → 1.14.13 (#170)
+
 ## [1.2.12] - 2026-11-27
 
 ### Changed
@@ -246,7 +257,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Aggregation support
     - Type-safe DSL API
 
-[Unreleased]: https://github.com/ekino/Metalastic/compare/v1.2.12...HEAD
+[Unreleased]: https://github.com/ekino/Metalastic/compare/v1.2.13...HEAD
+[1.2.13]: https://github.com/ekino/Metalastic/compare/v1.2.12...v1.2.13
 [1.2.12]: https://github.com/ekino/Metalastic/compare/v1.2.11...v1.2.12
 [1.2.11]: https://github.com/ekino/Metalastic/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/ekino/Metalastic/compare/v1.2.9...v1.2.10
