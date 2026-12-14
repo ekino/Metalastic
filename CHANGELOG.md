@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.14] - 2026-12-14
+
+### Fixed
+
+- **Build:** Resolved `kotlin-dsl` Kotlin version-mismatch warnings in the `gradle-plugin` module (#178)
+- **Build:** Fixed a Gradle daemon `OutOfMemoryError: Metaspace` failing CI during KSP processing (#178)
+
+### Changed
+
+- **Dependencies:** Dokka 2.3.0 → 2.3.1 (#174)
+- **Dependencies:** detekt 2.0.0-alpha.7 → 2.0.0-alpha.8 (#176)
+- **Dependencies:** Gradle Wrapper 9.9.3 → 9.9.4 (#177)
+
 ## [1.2.13] - 2026-12-07
 
 ### Changed
@@ -257,7 +270,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Aggregation support
     - Type-safe DSL API
 
-[Unreleased]: https://github.com/ekino/Metalastic/compare/v1.2.13...HEAD
+[Unreleased]: https://github.com/ekino/Metalastic/compare/v1.2.14...HEAD
+[1.2.14]: https://github.com/ekino/Metalastic/compare/v1.2.13...v1.2.14
 [1.2.13]: https://github.com/ekino/Metalastic/compare/v1.2.12...v1.2.13
 [1.2.12]: https://github.com/ekino/Metalastic/compare/v1.2.11...v1.2.12
 [1.2.11]: https://github.com/ekino/Metalastic/compare/v1.2.10...v1.2.11
