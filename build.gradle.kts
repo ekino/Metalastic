@@ -54,11 +54,7 @@ allprojects {
                         commandLine("git", "describe", "--tags", "--always", "--dirty", "--abbrev=7")
                     }.standardOutput.asText.get().trim()
                     val version = gitDescribe.removePrefix("v")
-                    if (version.contains("-")) {
-                        "$version-SNAPSHOT"
-                    } else {
-                        "$version-SNAPSHOT"
-                    }
+                    "$version-SNAPSHOT"
                 } .getOrElse {
                     // Fallback to commit SHA
                     val sha = System.getenv("GITHUB_SHA") ?: "unknown"
@@ -92,7 +88,12 @@ subprojects {
     val shouldPublish = project.name != "test" &&
                         project.name != "gradle-plugin"
 
-    apply(plugin = "org.jetbrains.kotlin.jvm")
+    // gradle-plugin applies the `kotlin-dsl` plugin, which already applies the
+    // Gradle-embedded Kotlin JVM plugin. Applying our own kotlin("jvm") on top
+    // mixes two Kotlin versions and triggers a version-mismatch warning, so skip it.
+    if (project.name != "gradle-plugin") {
+        apply(plugin = "org.jetbrains.kotlin.jvm")
+    }
     apply(plugin = "com.diffplug.spotless")
     apply(plugin = "dev.detekt")
 
@@ -107,12 +108,17 @@ subprojects {
         }
     }
 
-    configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
-        jvmToolchain(21)
-    }
-
-    dependencies {
-        add("testImplementation", "org.jetbrains.kotlin:kotlin-test")
+    // Configure Kotlin lazily: for gradle-plugin the Kotlin JVM plugin is applied
+    // by `kotlin-dsl`, so neither its extension nor its configurations exist yet at
+    // this point. For every other module we applied kotlin.jvm above, so this fires
+    // immediately.
+    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
+        configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
+            jvmToolchain(21)
+        }
+        dependencies {
+            add("testImplementation", "org.jetbrains.kotlin:kotlin-test")
+        }
     }
 
     tasks.withType<Test>().configureEach {
