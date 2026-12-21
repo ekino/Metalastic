@@ -44,7 +44,7 @@ Metalastic is a **compile-time code generator** that transforms your Spring Data
 // build.gradle.kts
 plugins {
     kotlin("jvm") version "2.5.0"
-    id("com.google.devtools.ksp") version "2.3.15"
+    id("com.google.devtools.ksp") version "2.3.16"
     id("com.ekino.oss.metalastic") version "1.2.15"
 }
 
@@ -151,7 +151,7 @@ val query = BoolQuery.of {
 
 ```kotlin
 plugins {
-    id("com.google.devtools.ksp") version "2.3.15"
+    id("com.google.devtools.ksp") version "2.3.16"
     id("com.ekino.oss.metalastic") version "1.2.15"
 }
 ```
